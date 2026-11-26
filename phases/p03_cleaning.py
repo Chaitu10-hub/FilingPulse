@@ -13,7 +13,9 @@ import re
 from bs4 import BeautifulSoup
 
 import config
-
+import warnings
+from bs4 import XMLParsedAsHTMLWarning
+warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 # Sections worth keeping, per form. Everything else is skipped.
 KEEP = {
     "10-K": {"1", "1A", "7", "7A", "8"},
