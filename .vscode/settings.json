@@ -1,0 +1,13 @@
+{
+  // Source Control box: type a message, press Ctrl+Enter (Cmd+Enter on Mac).
+  // These settings make VS Code commit ALL changed files, then push to GitHub automatically.
+  "git.enableSmartCommit": true,
+  "git.smartCommitChanges": "all",
+  "git.postCommitCommand": "push",
+  "git.confirmSync": false,
+  "git.autofetch": true,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["tests"]
+}

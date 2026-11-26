@@ -1,0 +1,19 @@
+# Install with: pip install -r requirements.txt
+# After everything installs and runs, lock the exact versions with: pip freeze > requirements.txt
+requests
+beautifulsoup4
+lxml
+pydantic
+pandas
+tqdm
+pytest
+sentence-transformers
+chromadb
+rank-bm25
+FlagEmbedding
+ollama
+apscheduler
+fastapi
+uvicorn
+datasets
+scikit-learn
