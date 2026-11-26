@@ -15,7 +15,7 @@ import sys
 
 import pandas as pd
 
-import config
+import phases.config as config
 
 
 def build_dataset() -> pd.DataFrame:

@@ -7,7 +7,7 @@ Run to see how many chunks are stored:
 """
 from functools import lru_cache
 
-import config
+import phases.config as config
 from phases.p05_embedding import embed
 
 

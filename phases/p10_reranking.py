@@ -11,7 +11,7 @@ retrieve() is the whole search chain: hybrid search (Phase 9) + rerank (this pha
 import sys
 from functools import lru_cache
 
-import config
+import phases.config as config
 from phases.p09_hybrid_search import hybrid_search
 
 

@@ -8,7 +8,7 @@ Run for a quick sanity check:
 """
 from functools import lru_cache
 
-import config
+import phases.config as config
 
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 

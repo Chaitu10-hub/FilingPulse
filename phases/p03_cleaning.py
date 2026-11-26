@@ -13,7 +13,7 @@ import warnings
 
 from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 
-import config
+import phases.config as config
 
 # Some 8-K main documents are XML-like; parsing them as HTML works, so hide the harmless warning.
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)

@@ -7,7 +7,7 @@ Check that Ollama and the model work:
     ollama pull qwen3:1.7b
     python -m phases.p12_llm
 """
-import config
+import phases.config as config
 
 SYSTEM_ANSWER = (
     "Answer ONLY from the excerpts. Quote exact text. "

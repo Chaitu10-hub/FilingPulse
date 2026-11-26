@@ -14,7 +14,7 @@ import sys
 
 from pydantic import BaseModel
 
-import config
+import phases.config as config
 from phases.p12_llm import call_llm
 
 

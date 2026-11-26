@@ -9,7 +9,7 @@ import json
 import re
 import sys
 
-import config
+import phases.config as config
 from phases.p05_embedding import embed_query
 from phases.p06_vector_store import get_collection
 

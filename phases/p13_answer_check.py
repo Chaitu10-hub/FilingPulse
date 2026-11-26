@@ -13,7 +13,7 @@ import sys
 
 from pydantic import BaseModel, Field, ValidationError
 
-import config
+import phases.config as config
 from phases.p12_llm import SYSTEM_ANSWER, call_llm
 
 NOT_FOUND = "Not found in the filings."

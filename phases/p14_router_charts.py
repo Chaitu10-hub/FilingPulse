@@ -18,7 +18,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-import config
+import phases.config as config
 from phases.p01_data_source import TICKERS_URL, facts_url
 from phases.p02_extraction import get
 

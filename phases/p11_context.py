@@ -4,7 +4,7 @@ Chunks are added in rank order until CONTEXT_BUDGET tokens are used. Each chunk 
 with its ID, company, form, date and item so the LLM can cite it. The embedding tokenizer only
 approximates the LLM's own count, so the budget keeps a safety margin inside num_ctx.
 """
-import config
+import phases.config as config
 from phases.p04_chunking import get_tokenizer
 
 

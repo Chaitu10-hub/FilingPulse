@@ -19,7 +19,7 @@ from datetime import date
 
 import pandas as pd
 
-import config
+import phases.config as config
 
 
 def load_questions() -> pd.DataFrame:

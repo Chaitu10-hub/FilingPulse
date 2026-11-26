@@ -13,7 +13,7 @@ import logging
 import sys
 from datetime import datetime
 
-import config
+import phases.config as config
 from phases.p02_extraction import download_filing, pick_filings
 from phases.p03_cleaning import clean_filing
 from phases.p04_chunking import make_chunks

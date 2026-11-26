@@ -11,7 +11,7 @@ import time
 
 import requests
 
-import config
+import phases.config as config
 from phases.p01_data_source import archive_url, headers, submissions_url
 
 

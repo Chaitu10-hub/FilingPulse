@@ -5,7 +5,7 @@ No downloading logic here (that is Phase 2). Run this file to check you can reac
 
     python -m phases.p01_data_source
 """
-import config
+import phases.config as config
 
 SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"   # list of a company's filings
 FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"  # XBRL numbers (Phase 14)

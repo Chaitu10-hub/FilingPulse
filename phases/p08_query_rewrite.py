@@ -11,7 +11,7 @@ from typing import Optional
 
 from pydantic import BaseModel, Field
 
-import config
+import phases.config as config
 
 
 class SearchPlan(BaseModel):

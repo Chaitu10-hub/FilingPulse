@@ -11,7 +11,7 @@ from functools import lru_cache
 
 from pydantic import BaseModel
 
-import config
+import phases.config as config
 
 
 class ChunkMeta(BaseModel):

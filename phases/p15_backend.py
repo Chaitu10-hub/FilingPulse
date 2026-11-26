@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
-import config
+import phases.config as config
 from phases.p06_vector_store import get_collection
 from phases.p13_answer_check import run_rag
 
