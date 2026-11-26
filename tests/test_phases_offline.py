@@ -24,6 +24,21 @@ def test_split_keeps_longest_block_per_item():
     assert "Net sales" in s["7"]
 
 
+def test_cross_reference_links_do_not_cut_a_section():
+    filler = "Risk sentence about suppliers and demand. " * 30
+    html = ("<html><body>"
+            "<p>Item 1A. Risk Factors</p>"
+            f"<p>{filler} For more, see <a href='#x'>Item 7</a> of this report. "
+            f"<a href='#y'>Item 1B</a> is not relevant. {filler}</p>"
+            "<table><tr><td>Item 1B.</td><td>Unresolved Staff Comments</td></tr></table>"
+            "<p>None.</p>"
+            "<p>Item 7. MD&amp;A</p><p>Sales grew.</p></body></html>").encode()
+    s = split_sections(html_to_text(html))
+    assert "Item 7 of this report" in s["1A"]       # the cross-reference stayed inside Item 1A
+    assert s["1A"].count("Risk sentence") == 60     # nothing was cut off
+    assert "Unresolved Staff Comments" in s["1B"]   # table cells joined into one heading line
+
+
 def test_keep_section_rules():
     assert keep_section("10-K", "1A") and not keep_section("10-K", "5")
     assert keep_section("8-K", "2.02")
