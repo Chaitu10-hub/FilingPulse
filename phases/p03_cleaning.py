@@ -9,13 +9,15 @@ Run to clean everything already in data/raw:
 """
 import json
 import re
+import warnings
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 
 import config
-import warnings
-from bs4 import XMLParsedAsHTMLWarning
+
+# Some 8-K main documents are XML-like; parsing them as HTML works, so hide the harmless warning.
 warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+
 # Sections worth keeping, per form. Everything else is skipped.
 KEEP = {
     "10-K": {"1", "1A", "7", "7A", "8"},
@@ -26,12 +28,30 @@ KEEP = {
 ITEM = re.compile(r"^\s*item\s+(\d+(?:\.\d+)?[a-c]?)\.?\s*(.*)$", re.I | re.M)
 
 
+BLOCK_TAGS = ["p", "div", "tr", "li", "ul", "ol", "table", "section",
+              "h1", "h2", "h3", "h4", "h5", "h6"]
+
+
 def html_to_text(html: bytes) -> str:
+    """HTML -> text with line breaks ONLY at block elements (paragraphs, rows, divs).
+
+    Inline tags (links, bold, spans) stay on the same line. Otherwise a cross-reference such as
+    'see <a>Item 7</a> of this report' would put 'Item 7' alone on a line, look like a section
+    heading, and cut the real section short.
+    """
     soup = BeautifulSoup(html, "lxml")
-    for tag in soup(["script", "style", "head"]):
+    for tag in soup(["script", "style", "head", "ix:header"]):  # ix:header = hidden XBRL data
         tag.decompose()
-    text = soup.get_text("\n").replace("\xa0", " ")
+    for br in soup.find_all("br"):
+        br.replace_with("\n")
+    for cell in soup.find_all(["td", "th"]):
+        cell.append(" ")  # cells of one table row stay on one line: "Item 1." + "BUSINESS"
+    for tag in soup.find_all(BLOCK_TAGS):
+        tag.insert_before("\n")
+        tag.insert_after("\n")
+    text = soup.get_text("").replace("\xa0", " ")
     text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r" ?\n ?", "\n", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return text.strip()
 
@@ -78,3 +98,6 @@ if __name__ == "__main__":
         acc = meta_file.name.removesuffix(".meta.json")
         kept = clean_filing(acc)
         print(acc, "->", {k: len(v) for k, v in kept.items()})
+        form = json.loads(meta_file.read_text(encoding="utf-8"))["form"]
+        if form == "10-K" and len(kept.get("1A", "")) < 15000:
+            print("   WARNING: Item 1A looks too short for a 10-K; the splitter may have failed on this filing")
