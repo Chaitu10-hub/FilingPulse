@@ -1,9 +1,61 @@
-question,expected_answerable,company
-What cybersecurity risks are discussed?,true,AAPL
-What supply chain risks are discussed?,true,MSFT
-What liquidity risks are mentioned?,true,TSLA
-What operational risks are discussed?,true,AAPL
-What risks could reduce sales?,true,MSFT
-What color is the CEO's tie?,false,AAPL
-What was the weather on filing day?,false,MSFT
-What is the CEO's favorite movie?,false,TSLA
+question,company,form,expected_chunk_id,answerable
+What cybersecurity risks are discussed?,AAPL,10-K,,true
+What risks could reduce Apple product sales?,AAPL,10-K,,true
+What supply chain risks are mentioned?,AAPL,10-K,,true
+What risks arise from dependence on third-party suppliers?,AAPL,10-K,,true
+What risks are associated with international operations?,AAPL,10-K,,true
+What regulatory risks are discussed?,AAPL,10-K,,true
+What risks are related to intellectual property?,AAPL,10-K,,true
+What risks could affect Apple's financial performance?,AAPL,10-K,,true
+What competition risks are mentioned?,AAPL,10-K,,true
+What risks are associated with economic conditions?,AAPL,10-K,,true
+What operational risks are discussed?,AAPL,10-K,,true
+What risks could affect demand for Apple products?,AAPL,10-K,,true
+What risks relate to product development?,AAPL,10-K,,true
+What risks involve manufacturing partners?,AAPL,10-K,,true
+What risks involve legal proceedings?,AAPL,10-K,,true
+What cybersecurity risks does Microsoft discuss?,MSFT,10-K,,true
+What risks could affect Microsoft's cloud business?,MSFT,10-K,,true
+What supply chain risks are mentioned by Microsoft?,MSFT,10-K,,true
+What risks are associated with global operations?,MSFT,10-K,,true
+What competition risks does Microsoft identify?,MSFT,10-K,,true
+What regulatory risks affect Microsoft?,MSFT,10-K,,true
+What risks are associated with customer demand?,MSFT,10-K,,true
+What risks could affect Microsoft's revenue growth?,MSFT,10-K,,true
+What operational risks are discussed by Microsoft?,MSFT,10-K,,true
+What risks are associated with technology changes?,MSFT,10-K,,true
+What cybersecurity threats are described by Microsoft?,MSFT,10-K,,true
+What risks involve data protection?,MSFT,10-K,,true
+What risks involve business interruption?,MSFT,10-K,,true
+What risks involve acquisitions and investments?,MSFT,10-K,,true
+What risks involve global markets?,MSFT,10-K,,true
+What cybersecurity risks does Nvidia discuss?,NVDA,10-K,,true
+What risks could impact Nvidia's growth?,NVDA,10-K,,true
+What risks are associated with AI competition?,NVDA,10-K,,true
+What supply chain risks are discussed by Nvidia?,NVDA,10-K,,true
+What risks involve manufacturing partners?,NVDA,10-K,,true
+What risks affect demand for Nvidia products?,NVDA,10-K,,true
+What regulatory risks are discussed by Nvidia?,NVDA,10-K,,true
+What operational risks does Nvidia identify?,NVDA,10-K,,true
+What risks involve technology transitions?,NVDA,10-K,,true
+What risks involve intellectual property?,NVDA,10-K,,true
+What cybersecurity incidents could affect Nvidia?,NVDA,10-K,,true
+What risks involve international markets?,NVDA,10-K,,true
+What risks involve customer concentration?,NVDA,10-K,,true
+What risks involve competition?,NVDA,10-K,,true
+What risks involve economic conditions?,NVDA,10-K,,true
+What financial risks are discussed in the filings?,AAPL,10-K,,true
+What risk factors involve customer relationships?,MSFT,10-K,,true
+What risk factors involve suppliers?,NVDA,10-K,,true
+What business risks are discussed in the latest filing?,AAPL,10-K,,true
+What risk factors could materially affect operations?,MSFT,10-K,,true
+What is Tim Cook's favorite movie?,AAPL,,NONE,false
+What is Satya Nadella's favorite food?,MSFT,,NONE,false
+What shoes does Jensen Huang wear daily?,NVDA,,NONE,false
+What is Apple's office WiFi password?,AAPL,,NONE,false
+What is Microsoft's internal Slack channel name?,MSFT,,NONE,false
+What was the weather on filing day?,AAPL,,NONE,false
+What car does the Nvidia CFO drive?,NVDA,,NONE,false
+What is Tim Cook's favorite vacation destination?,AAPL,,NONE,false
+What did Satya Nadella eat for breakfast?,MSFT,,NONE,false
+What is Jensen Huang's favorite TV series?,NVDA,,NONE,false

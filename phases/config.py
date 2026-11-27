@@ -63,7 +63,7 @@ CONTEXT_BUDGET = 2500  # tokens of retrieved text sent to the LLM
 # ---- Phase 8/12: LLM ----------------------------------------------------------------------
 LLM_MODEL = "qwen3:1.7b"   # step up to qwen3:4b if you have the RAM
 LLM_NUM_CTX = 8192
-USE_QUERY_REWRITE = False  # Phase 8 is optional: turn on only if Recall@5 improves
+USE_QUERY_REWRITE = True  # Phase 8 is optional: turn on only if Recall@5 improves
 
 # ---- Phase 7: automation ------------------------------------------------------------------
 PIPELINE_EVERY_MINUTES = 30
