@@ -1,0 +1,9 @@
+question,expected_answerable,company
+What cybersecurity risks are discussed?,true,AAPL
+What supply chain risks are discussed?,true,MSFT
+What liquidity risks are mentioned?,true,TSLA
+What operational risks are discussed?,true,AAPL
+What risks could reduce sales?,true,MSFT
+What color is the CEO's tie?,false,AAPL
+What was the weather on filing day?,false,MSFT
+What is the CEO's favorite movie?,false,TSLA
